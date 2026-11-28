@@ -88,8 +88,9 @@ document.getElementById("form").addEventListener("submit",async e=>{e.preventDef
   var form=document.getElementById('form'),input=document.getElementById('key');
   if(!form||!input){return;}
   var pw=read();
-  if(pw){tryDecrypt(pw).then(function(){input.value=pw;if(form.requestSubmit){form.requestSubmit();}else{form.dispatchEvent(new Event('submit',{cancelable:true}));}}).catch(function(){clearStore();});}
-  form.addEventListener('submit',function(){var v=input.value;if(v){tryDecrypt(v).then(function(){save(v);}).catch(function(){});}});
+  var autoUnlock=false;
+  if(pw){tryDecrypt(pw).then(function(){autoUnlock=true;input.value=pw;if(form.requestSubmit){form.requestSubmit();}else{form.dispatchEvent(new Event('submit',{cancelable:true}));}}).catch(function(){clearStore();});}
+  form.addEventListener('submit',function(){var v=input.value;if(v){tryDecrypt(v).then(function(){if(!autoUnlock){save(v);}autoUnlock=false;}).catch(function(){});}});
 })();
 </script>
 </body></html>
